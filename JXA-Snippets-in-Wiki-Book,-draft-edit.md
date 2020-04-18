@@ -1,4 +1,4 @@
-#JXA-Snippets
+# File name followed by code
 
 ../JXA-Snippets/Apple Ref Add Attendee to Event.scpt
 
@@ -436,7 +436,7 @@ recentDemoEvents[0]()
 
 var event = recentDemoEvents[0](); 
 //You can create new objects by calling class constructors as functions 
-event                              
+event������������������������������
 ../JXA-Snippets/Calendar Get Number of Events in all.scpt
 
 ```js
