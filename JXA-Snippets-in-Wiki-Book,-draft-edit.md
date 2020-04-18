@@ -1,10 +1,21 @@
+#JXA-Snippets
 ../JXA-Snippets/Apple Ref Add Attendee to Event.scpt
 
 ```js
 
 
-```
+var app = Application.currentApplication()
+var Calendar = Application("Calendar")
 
+var projectCalendars = Calendar.calendars.whose({name: "Project Calendar"})
+var projectCalendar = projectCalendars[0] 
+var events = projectCalendar.events.whose({summary: "Important Meeting!"})
+var event = events[0]
+
+var attendee = Calendar.Attendee({email: "example@apple.com"})
+event.attendees.push(attendee)
+
+Calendar.reloadCalendars()
 ../JXA-Snippets/Apple Ref Mail.scpt
 
 ```js
@@ -23,14 +34,11 @@ Mail.outgoingMessages[0]
 Mail.activate() //bring Mail to foreground
 Mail.accounts['iCloud'].checkForNewMail()
 
-// show latest message in inbux
+// show latest message in inbox
 var latestMsg = Mail.inbox.messages[0]
 Mail.open(latestMsg)
 
 
-
-
-```
 
 ../JXA-Snippets/Apple Ref New Keynote.scpt
 
@@ -54,9 +62,6 @@ doc = Keynote.Document({
 	autoLoop: true, 
 	autoRestart:true,
 	maximumIdleDuration:3
-
-```
-
 ../JXA-Snippets/Apple Ref Reference Doc Examples.scpt
 
 ```js
@@ -70,9 +75,6 @@ Mail.name
 
 
 para = TextEdit.Paragraph({}, 'Some text')
-
-```
-
 ../JXA-Snippets/Apple Ref UI Text Prompt.scpt
 
 ```js
@@ -89,9 +91,6 @@ var response = app.displayDialog("What's your name?", {
 })
 // Result: {"buttonReturned":"Continue", "textReturned":"Jen"}
 app.displayDialog("Hello, " + (response.textReturned) + ".")
-
-```
-
 ../JXA-Snippets/Apple Ref Write to File.scpt
 
 ```js
@@ -137,9 +136,6 @@ function writeTextToFile(text, file, overwriteExistingContent) {
         return false
     }
 }
-
-```
-
 ../JXA-Snippets/Apple Ref standard applications.scpt
 
 ```js
@@ -162,9 +158,6 @@ if (dialogResult.buttonReturned == "Hello") {
 	app.say('Hello ' + dialogResult.textReturned)
 	} else {
 	app.say('Goodbye' + dialogResult.textReturned)
-
-```
-
 ../JXA-Snippets/AppleRef Create Calendar.scpt
 
 ```js
@@ -175,9 +168,6 @@ var Calendar = Application("Calendar")
 var calendarName = "Demo"
 var calendarDescription = "Demo Calendar"
 var newCalendar = Calendar.Calendar({name: calendarName, description: calendarDescription}).make()
-
-```
-
 ../JXA-Snippets/AppleRef Create an Event tomorrow at 1500.scpt
 
 ```js
@@ -200,18 +190,11 @@ var projectCalendars = Calendar.calendars.whose({name: "DEMO"})
 var projectCalendar = projectCalendars[0]
 var event = Calendar.Event({summary: "Important Meeting!", startDate: eventStart, endDate: eventEnd})
 projectCalendar.events.push(event)
-
-```
-
 ../JXA-Snippets/AppleRef Reveal an Event.scpt
 
 ```js
 
 ////Requires "Demo" calendar with events
-
-
-
-```
 
 ../JXA-Snippets/AppleRef read file FAILS.scpt
 
@@ -225,9 +208,6 @@ var file = app.chooseFile({
     withPrompt: "Please select a text file to read:"
 })
 
-
-```
-
 ../JXA-Snippets/Calendar Count Number of Events.scpt
 
 ```js
@@ -239,9 +219,6 @@ Application('Calendar').calendars.events.length
 
 //First Calendar in your List
 Application('Calendar').calendars[0].events.length
-
-```
-
 ../JXA-Snippets/Calendar Create 1 hour event starting now.scpt
 
 ```js
@@ -284,9 +261,6 @@ projectCalendar.events.push(newEvent);
 
 
 
-
-```
-
 ../JXA-Snippets/Calendar Delete Event byId.scpt
 
 ```js
@@ -324,9 +298,6 @@ eventId = testEvent.id()
 //Delete the event with the old end time.
 
 Calendar.delete(projectCalendar.events.byId(eventId))
-
-```
-
 ../JXA-Snippets/Calendar Event Create and Add Event Elements.scpt
 
 ```js
@@ -361,9 +332,6 @@ event.attendees.push(attendee)
 event.attendees[0]();
 event.startDate();
 //new Event(myEvent)
-
-```
-
 ../JXA-Snippets/Calendar Event Search.scpt
 
 ```js
@@ -422,9 +390,6 @@ recentDemoEvents();
 recentDemoEvents[0]().summary();
 
 
-
-```
-
 ../JXA-Snippets/Calendar Find Events in past hour.scpt
 
 ```js
@@ -471,9 +436,6 @@ recentDemoEvents[0]()
 var event = recentDemoEvents[0](); 
 //You can create new objects by calling class constructors as functions 
 event                              
-
-```
-
 ../JXA-Snippets/Calendar Get Number of Events in all.scpt
 
 ```js
@@ -481,9 +443,6 @@ event                              
 //Read the number of Events in a given calendar. 
 
 Application('Calendar').calendars[0].events.length
-
-```
-
 ../JXA-Snippets/Calendar Open file Alarm exploration.scpt
 
 ```js
@@ -511,9 +470,6 @@ var eventinfo = projectCalendar.events.last()
 
 eventinfo.openFileAlarms();
 eventinfo.properties();
-
-```
-
 ../JXA-Snippets/Calendar Read Upcoming Event into Array.scpt
 
 ```js
@@ -535,9 +491,6 @@ var swHomeEvents = homeCal.events.whose({
 
 var swEvents = swHomeEvents()
 swEvents
-
-```
-
 ../JXA-Snippets/Calendar Read event information.scpt
 
 ```js
@@ -560,9 +513,6 @@ var projectCalendar = projectCalendars[0]()
 var eventinfo = projectCalendar.events.last()
 
 eventinfo.properties();
-
-```
-
 ../JXA-Snippets/Calendar Show an Event.scpt
 
 ```js
@@ -577,9 +527,6 @@ var projectCalendars = Calendar.calendars.whose({name: "Demo"})
 
 //Only use the first one that matches name
 var projectCalendar = projectCalendars[0] 
-
-
-```
 
 ../JXA-Snippets/Calendar Sort events by Date.scpt
 
@@ -615,9 +562,6 @@ for (let i=0; i < events.length; i++){
 	}
 
 // Most Recent event is now first as sort is decending
-
-
-```
 
 ../JXA-Snippets/Calendar Update event property (create new event with new property).scpt
 
@@ -679,9 +623,6 @@ catch(err){
 	buttons: ["Cancel", "Continue"],
 	defaultButton: "Continue"
 	})
-
-```
-
 ../JXA-Snippets/Finder Full path to this file.scpt
 
 ```js
@@ -695,9 +636,6 @@ app.includeStandardAdditions = true;
 thePath = app.pathTo(this);
 
 
-
-
-```
 
 ../JXA-Snippets/Finder Item properties.scpt
 
@@ -737,9 +675,6 @@ items[1].name()
 items[0].path()
 //Result: "Macintosh HD:Users:adkj:Demo:sampleDir:.DS_Store"
 
-
-
-```
 
 ../JXA-Snippets/Finder Moving and item properties.scpt
 
@@ -807,9 +742,6 @@ items[1].path()
 //Finder.move("Macintosh HD:Users:adkj:Demo:sampleDir:samplefile.rtf", { to: "Macintosh HD:Users:adkj:Demo:sampleDir - New" });
 
 
-
-```
-
 ../JXA-Snippets/Finder Open Window.scpt
 
 ```js
@@ -829,9 +761,6 @@ var fullDemoDir = $(demoDir).stringByStandardizingPath.js
 Finder.reveal(Path(fullDemoDir));
 
 //Brings finder to front
-
-```
-
 ../JXA-Snippets/Finder make folder.scpt
 
 ```js
@@ -855,9 +784,6 @@ Finder.make(
  
 		}
 	}
-
-```
-
 ../JXA-Snippets/Finder moving files.scpt
 
 ```js
@@ -884,18 +810,12 @@ var strPathSource = $(sourceFile).toString();
 var strPathDest = $(destFolder).toString();
 
 Finder.move(strPathSource, { to:strPathDest, replacing: true});
-
-```
-
 ../JXA-Snippets/Investigate Failed Calendar identifier.scpt
 
 ```js
 
 //.calendaridentifier()
 var calTaskBox = Application('Calendar').calendars[9]
-
-```
-
 ../JXA-Snippets/JS Array Sort by Date.scpt
 
 ```js
@@ -906,9 +826,6 @@ array = [new Date(), new Date(100001), new Date(100100800000), new Date(1989, 9,
 
 var sortedArray = array.sort((a, b) => a.valueOf() - b.valueOf())
 
-
-
-```
 
 ../JXA-Snippets/JS exploration.scpt
 
@@ -928,9 +845,6 @@ Application('Calendar').calendars[12].events.summary()
 //Result: ["Demo Project 1 - makeing video", "Cheese Making - Researching soy cheddar", "Blog Apple launchd", "Blog research ", "Automating TimeMachine Backups", "Chess"]
 
 
-
-
-```
 
 ../JXA-Snippets/JXA AppleScript in JXA.scpt
 
@@ -955,9 +869,6 @@ Application('Calendar').calendars[12].events.summary()
     return evalAS('say "hello world"');
 
 })();
-
-```
-
 ../JXA-Snippets/JXA Quit Application.scpt
 
 ```js
@@ -965,9 +876,6 @@ Application('Calendar').calendars[12].events.summary()
 // Quit an open Application
 
 var pages = Application('Pages');
-
-```
-
 ../JXA-Snippets/Mission Control Manage Desktops and open apps.scpt
 
 ```js
@@ -988,9 +896,6 @@ Application("System Events").click(li.buttons[li.buttons.length - 1])
 
 delay(0.5)
 Application("Calendar").activate()
-
-```
-
 ../JXA-Snippets/Music Toggle Play Pause.scpt
 
 ```js
@@ -998,9 +903,6 @@ Application("Calendar").activate()
 // Toggle between Playing and pausing current song
 
 Music = Application('Music');
-
-
-```
 
 ../JXA-Snippets/ObjC Read file contents.scpt
 
@@ -1053,9 +955,6 @@ Music = Application('Music');
         var dctMaybe = readFile(strPath);
         return dctMaybe.nothing ? dctMaybe.error : show(lines(dctMaybe.just));
     }() : 'File not found:\n\t' + strPath;
-
-```
-
 ../JXA-Snippets/ObjC Read folder files.scpt
 
 ```js
@@ -1076,9 +975,6 @@ Music = Application('Music');
     var fm = $.NSFileManager.defaultManager;
 
     listDirectory('~/Documents')
-
-```
-
 ../JXA-Snippets/Reminders Create new List.scpt
 
 ```js
@@ -1089,9 +985,6 @@ var Reminders = Application("Reminders");
 
 //Create new List object. Other properties are color, container, and emblem.
 var newReminderList = Reminders.List({name: "TEST"});
-
-
-```
 
 ../JXA-Snippets/Reminders Explore List Properties.scpt
 
@@ -1105,9 +998,6 @@ var Reminders = Application("Reminders");
 Reminders.lists.byName("New List").emblem()
 
 // Check if list exists
-
-```
-
 ../JXA-Snippets/Reminders Show reminder byId.scpt
 
 ```js
@@ -1120,9 +1010,6 @@ Reminders.activate()
 //Reminders.lists.byName('List 1').show()
 
 // You need to find a correct Id. 
-
-```
-
 ../JXA-Snippets/Reminders create new Reminder.scpt
 
 ```js
@@ -1132,9 +1019,6 @@ Reminders.activate()
 
 var reminders = Application("Reminders");
 var newReminder = reminders.Reminder({ name: "Title for reminder", body: "Notes for the reminder"});
-
-```
-
 ../JXA-Snippets/SA Error popup.scpt
 
 ```js
@@ -1148,9 +1032,6 @@ buttons: ["Cancel", "Continue"],
 // icon alternatives are stop, note, caution
 withIcon: "stop",
 defaultButton: "Continue"
-
-```
-
 ../JXA-Snippets/SA File exists.scpt
 
 ```js
@@ -1166,9 +1047,6 @@ var sourceFile = "/User/adkj/Demo/sample.rtf"
 app.exists(sourceFile)
 // Result: true
 
-
-```
-
 ../JXA-Snippets/SA Launch and Quit Application.scpt
 
 ```js
@@ -1179,9 +1057,6 @@ Reminders.activate();
 
 delay(4)
 
-
-```
-
 ../JXA-Snippets/SA Run shell command.scpt
 
 ```js
@@ -1190,9 +1065,6 @@ var app = Application.currentApplication();
 app.includeStandardAdditions = true;
 
 // Starts screensaver
-
-```
-
 ../JXA-Snippets/SA Spotlight deeplink.scpt
 
 ```js
@@ -1203,9 +1075,6 @@ app = Application.currentApplication();
 app.includeStandardAdditions = true;
 
 app.openLocation("timer://30m") 
-
-```
-
 ../JXA-Snippets/SA Time in one hour.scpt
 
 ```js
@@ -1217,9 +1086,6 @@ app.includeStandardAdditions = true
 var timeInOneHour = app.currentDate();
 
 timeInOneHour.setTime(timeInOneHour.getTime() + (3600000));
-
-
-```
 
 ../JXA-Snippets/SA UI to Choose from Listed array elements.scpt
 
@@ -1243,9 +1109,6 @@ chooseItem
 //Stringify the choice
 choosenItem = chooseItem[0]
 
-
-```
-
 ../JXA-Snippets/SA User information.scpt
 
 ```js
@@ -1256,5 +1119,5 @@ var SystemEvents = Application('System Events')
 
 
 SystemEvents.currentUser.homeDirectory()
-
+SystemEvents.currentUser();
 ```
