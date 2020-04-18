@@ -1,4 +1,5 @@
 #JXA-Snippets
+
 ../JXA-Snippets/Apple Ref Add Attendee to Event.scpt
 
 ```js
@@ -1120,4 +1121,3 @@ var SystemEvents = Application('System Events')
 
 SystemEvents.currentUser.homeDirectory()
 SystemEvents.currentUser();
-```
